@@ -2,9 +2,6 @@
 
 Switches off the "AGC" of C-Media USB sound chips (CM108 family) on a Mac, and keeps it off.
 
-> **Status:** early. The USB requests were proven on one Mac and one device with a Python prototype.
-> This C version is tested against a simulated chip and still has to prove itself on a real Mac.
-
 ## The problem
 
 Many radio interfaces and cheap USB sound cards use a C-Media chip. macOS shows it as
@@ -32,7 +29,7 @@ meter. The effect is immediate. Unplugging the device undoes it.
 
 | Device | USB ID | Result |
 |---|---|---|
-| DiY599 LiNK500 | `0d8c:013c` | AGC was on. Off: WSJT-X went from 60 to 40 dB at the lowest slider position |
+| DiY599 LiNK500, on an Apple Silicon Mac | `0d8c:013c` | Works. WSJT-X went from 60 to 40 dB at the lowest slider position. AGC is on again after each replug, and the program switches it off |
 | Digirig and others with the same chip | `0d8c:013c`, `0d8c:0012` | Not tested. Please report |
 
 For another C-Media device, find its vendor and product ID with `ioreg -p IOUSB -l` (decimal there)
@@ -51,6 +48,13 @@ make install
 This tests the program on the connected device first and installs nothing if that fails. After that
 it runs in the background, starts when you log in, and switches the AGC off each time the device is
 connected. The log is `~/Library/Logs/cm108-agc.log`.
+
+Unplugging and plugging in again looks like this:
+
+```
+2026-12-14 00:20:19 0d8c:013c disconnected
+2026-12-14 00:20:30 0d8c:013c AGC was on, is off
+```
 
 `make uninstall` removes it.
 
