@@ -29,7 +29,7 @@ meter. The effect is immediate. Unplugging the device undoes it.
 
 | Device | USB ID | Result |
 |---|---|---|
-| DiY599 LiNK500, on an Apple Silicon Mac | `0d8c:013c` | Works. WSJT-X went from 60 to 40 dB at the lowest slider position. AGC is on again after each replug, and the program switches it off |
+| DiY599 LiNK500, macOS 27.2.1 on an Apple M2 | `0d8c:013c` | Works. WSJT-X went from 60 to 40 dB at the lowest slider position. AGC is on again after each replug, and the program switches it off |
 | Digirig and others with the same chip | `0d8c:013c`, `0d8c:0012` | Not tested. Please report |
 
 For another C-Media device, find its vendor and product ID with `ioreg -p IOUSB -l` (decimal there)
