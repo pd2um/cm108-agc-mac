@@ -1,0 +1,14 @@
+name: build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+      - run: make CFLAGS="-O2 -Werror"
+      - run: ./cm108-agc --help
+      - name: Without a device it has to say so
+        run: "! ./cm108-agc --status"
